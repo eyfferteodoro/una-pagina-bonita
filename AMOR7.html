@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para el gran amor de mi vida — AMOR7</title>
+    <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;1,400&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ===== VARIABLES Y PALETA ===== */
+        :root {
+            --rosado-suave: #ffe6eb;
+            --rosado-principal: #ff80ab;
+            --rosado-fuerte: #f50057;
+            --rojo-vibrante: #ff1744;
+            --texto-oscuro: #2d3436;
+            --texto-claro: #636e72;
+            --fondo-carta: #fdfaf6;
+            --borde-carta: #e8dcc7;
+            --blanco-transparente: rgba(255, 255, 255, 0.85);
+        }
+
+        /* ===== BASE ===== */
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0; padding: 0; overflow-x: hidden;
+            background-color: var(--rosado-suave); color: var(--texto-oscuro);
+        }
+
+        /* ===== FONDO COLLAGE ===== */
+        .fondo-collage {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            display: grid; grid-template-columns: 50vw 50vw; grid-template-rows: 50vh 50vh;
+            z-index: -2; opacity: 0.35;
+        }
+        .fondo-collage img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* ===== CORAZONES FLOTANTES ===== */
+        .corazon {
+            position: fixed; top: -10vh; z-index: -1; font-size: 24px;
+            animation: caer linear infinite; pointer-events: none;
+        }
+        @keyframes caer { to { transform: translateY(110vh); } }
+        .corazon-click {
+            position: fixed; font-size: 22px; pointer-events: none; z-index: 9999;
+            animation: flotarFade 1s ease-out forwards; transform: translate(-50%, -50%);
+        }
+        @keyframes flotarFade {
+            0%   { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+            100% { transform: translate(-50%, -80px) scale(1.5); opacity: 0; }
+        }
+
+        /* ===== HEADER Y NAV ===== */
+        header { text-align: center; padding: 3rem 1rem 1.5rem; }
+        header h1 {
+            color: var(--rosado-fuerte); font-size: 2.8rem; font-weight: 700;
+            letter-spacing: -0.5px; text-shadow: 0 4px 15px rgba(245,0,87,0.15);
+            margin: 0; text-transform: uppercase;
+        }
+        nav {
+            display: flex; justify-content: center; flex-wrap: wrap; gap: 1.2rem;
+            padding: 1rem 2rem; max-width: 1000px; margin: 0 auto;
+        }
+        nav button {
+            font-family: 'Poppins', sans-serif; background: rgba(255,255,255,0.9);
+            backdrop-filter: blur(10px); color: var(--rosado-fuerte);
+            border: 1px solid rgba(255,128,171,0.3); padding: 12px 24px;
+            font-size: 1rem; font-weight: 500; border-radius: 12px; cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.165,0.84,0.44,1);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        nav button:hover {
+            transform: translateY(-3px);
+            background: linear-gradient(135deg, var(--rosado-principal), var(--rosado-fuerte));
+            color: white; box-shadow: 0 8px 20px rgba(245,0,87,0.3); border-color: transparent;
+        }
+        nav button.btn-inicio {
+            background: linear-gradient(135deg, #ff5252, var(--rojo-vibrante));
+            color: white; border: none; box-shadow: 0 4px 15px rgba(255,23,68,0.3);
+        }
+        nav button.btn-inicio:hover { box-shadow: 0 8px 25px rgba(255,23,68,0.4); }
+
+        /* ===== SECCIONES ===== */
+        main { max-width: 1000px; margin: 2rem auto; padding: 0 1rem; }
+        .seccion {
+            display: none; background: var(--blanco-transparente); backdrop-filter: blur(15px);
+            padding: 3rem; border-radius: 20px; border: 1px solid rgba(255,255,255,0.6);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.06); animation: fadeIn 0.6s ease;
+        }
+        .seccion.activa { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* ===== CONTADOR ===== */
+        .contador-amor-container { text-align: center; margin-bottom: 2.5rem; }
+        .contador-titulo {
+            font-size: 1.2rem; color: var(--texto-claro); font-weight: 500;
+            margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 2px;
+        }
+        .contador-grid { display: flex; justify-content: center; flex-wrap: wrap; gap: 1.5rem; }
+        .unidad-tiempo {
+            background: white; padding: 1.5rem; border-radius: 16px; min-width: 90px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05); border: 1px solid rgba(255,128,171,0.2);
+            transition: transform 0.3s ease;
+        }
+        .unidad-tiempo:hover { transform: translateY(-5px); }
+        .numero { display: block; font-size: 2.5rem; font-weight: 700; color: var(--rosado-fuerte); line-height: 1; margin-bottom: 0.5rem; }
+        .etiqueta { font-size: 0.85rem; font-weight: 600; color: var(--texto-claro); text-transform: uppercase; }
+
+        /* ===== INICIO ===== */
+        #inicio { text-align: center; }
+        #inicio video {
+            max-width: 800px; width: 100%; border-radius: 20px;
+            border: 2px solid rgba(255,255,255,0.5); box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        /* ===== CARTAS ===== */
+        .modulo-cartas-ui { display: grid; grid-template-columns: 2fr 1fr; gap: 2.5rem; }
+        @media (max-width: 850px) { .modulo-cartas-ui { grid-template-columns: 1fr; } }
+        .sobre-elegante {
+            background: var(--fondo-carta); border: 2px solid var(--borde-carta);
+            padding: 3.5rem 2.5rem 2.5rem; border-radius: 6px;
+            box-shadow: inset 0 0 40px rgba(212,196,168,0.15), 0 10px 25px rgba(0,0,0,0.08);
+            position: relative; min-height: 350px;
+        }
+        .sobre-elegante::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 15px;
+            background: repeating-linear-gradient(45deg, var(--rosado-principal), var(--rosado-principal) 10px, transparent 10px, transparent 20px);
+            opacity: 0.4; border-top-left-radius: 4px; border-top-right-radius: 4px;
+        }
+        .texto-animado { font-family: 'Alegreya Sans', sans-serif; font-size: 1.35rem; line-height: 1.8; color: #4a3b32; white-space: pre-wrap; }
+        .cursor-blink::after { content: '|'; animation: blink 1s infinite step-start; color: var(--rosado-fuerte); }
+        @keyframes blink { 50% { opacity: 0; } }
+        .panel-lateral-cartas {
+            background: white; border-radius: 15px; padding: 1.5rem;
+            border: 1px solid rgba(255,128,171,0.2); box-shadow: 0 10px 25px rgba(0,0,0,0.04);
+            display: flex; flex-direction: column;
+        }
+        .lista-cartas-ul { list-style: none; padding: 0; margin: 0 0 1.5rem 0; overflow-y: auto; max-height: 350px; flex-grow: 1; }
+        .lista-cartas-ul li {
+            padding: 12px 10px; border-bottom: 1px solid #f0f0f0; cursor: pointer;
+            color: var(--texto-oscuro); font-weight: 500; font-size: 0.95rem;
+            transition: all 0.3s ease; border-radius: 6px;
+        }
+        .lista-cartas-ul li:hover { background: var(--rosado-suave); color: var(--rosado-fuerte); transform: translateX(5px); }
+        .foto-carta-container { text-align: center; margin-top: 2rem; }
+        .foto-carta-container img {
+            max-width: 250px; border-radius: 12px; border: 8px solid white;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15); transform: rotate(-2deg); transition: transform 0.4s ease;
+        }
+        .foto-carta-container img:hover { transform: rotate(0deg) scale(1.03); }
+        .diseño-carta {
+            background-color: var(--fondo-carta); border: 1px solid var(--borde-carta);
+            padding: 3rem; border-radius: 12px;
+            box-shadow: inset 0 0 30px rgba(212,196,168,0.2), 0 10px 20px rgba(0,0,0,0.05);
+            font-family: 'Alegreya Sans', sans-serif; font-size: 1.3rem;
+            line-height: 1.8; white-space: pre-wrap; color: #4a3b32;
+        }
+
+        /* ===== ÁLBUM ===== */
+        h2.titulo-seccion { color: var(--rosado-fuerte); text-align: center; font-size: 2.2rem; font-weight: 600; margin-bottom: 2.5rem; }
+        .album-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
+        .album-item { position: relative; cursor: pointer; transition: all 0.4s ease; }
+        .album-item img {
+            width: 100%; height: 220px; object-fit: cover; border: 6px solid white;
+            border-radius: 12px; box-shadow: 0 8px 20px rgba(0,0,0,0.08); transition: all 0.4s ease;
+        }
+        .album-item:hover { transform: scale(1.04) translateY(-5px); }
+        .album-item:hover img { box-shadow: 0 15px 30px rgba(0,0,0,0.15); }
+        .album-btn-delete {
+            position: absolute; top: 12px; right: 12px; background: rgba(255,23,68,0.85);
+            border: none; color: white; width: 30px; height: 30px; border-radius: 50%;
+            display: flex; justify-content: center; align-items: center; cursor: pointer;
+            opacity: 0; transition: opacity 0.3s ease, transform 0.2s ease; z-index: 5; font-size: 0.9rem;
+        }
+        .album-item:hover .album-btn-delete { opacity: 1; }
+        .album-btn-delete:hover { background: var(--rojo-vibrante); transform: scale(1.1); }
+
+        /* ===== CALENDARIO ===== */
+        .calendario-header { display: flex; justify-content: center; gap: 15px; margin-bottom: 2rem; }
+        .calendario-header select {
+            font-family: 'Poppins', sans-serif; padding: 10px 20px; font-size: 1rem; font-weight: 500;
+            border: 1px solid var(--rosado-principal); border-radius: 10px;
+            color: var(--texto-oscuro); background: white; cursor: pointer; transition: border-color 0.3s;
+        }
+        .calendario-ui { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+        @media (max-width: 768px) { .calendario-ui { grid-template-columns: 1fr; gap: 2rem; } }
+        .dias-semana-grid {
+            display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px;
+            text-align: center; font-weight: 600; color: var(--texto-claro); margin-bottom: 10px;
+        }
+        .mes-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; text-align: center; }
+        .dia {
+            background: white; border: 1px solid rgba(0,0,0,0.05); padding: 12px 5px;
+            border-radius: 8px; cursor: pointer; font-weight: 500;
+            transition: all 0.2s ease; box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+        .dia:hover { background: var(--rosado-principal); color: white; transform: translateY(-2px); }
+        .dia.vacio { background: transparent; border: none; box-shadow: none; cursor: default; }
+        .dia.con-evento { background: #fff0f3; border: 1px solid var(--rosado-principal); color: var(--rosado-fuerte); font-weight: 700; }
+        .panel-notas {
+            border: none; border-radius: 16px; padding: 1.5rem; background: white; height: 350px;
+            overflow-y: auto; box-shadow: inset 0 2px 10px rgba(0,0,0,0.02), 0 10px 25px rgba(0,0,0,0.05);
+        }
+        .nota-item { border-bottom: 1px solid #f0f0f0; padding: 15px 0; font-size: 1rem; }
+        .nota-item strong { color: var(--rosado-fuerte); }
+        .acciones-nota { display: flex; gap: 10px; margin-top: 10px; }
+        .btn-accion-nota {
+            font-family: 'Poppins', sans-serif; font-size: 0.8rem; padding: 6px 14px;
+            border: none; border-radius: 8px; cursor: pointer; font-weight: 500; transition: all 0.2s;
+        }
+        .btn-editar-nota { background: var(--rosado-suave); color: var(--rosado-fuerte); }
+        .btn-editar-nota:hover { background: var(--rosado-principal); color: white; }
+        .btn-borrar-nota { background: #ffebee; color: var(--rojo-vibrante); }
+        .btn-borrar-nota:hover { background: #ffcdd2; }
+
+        /* ===== SECCIÓN 4 (RECUÉRDAME) ===== */
+        #seccion4 { background: rgba(30,39,46,0.95); border-color: #2f3640; }
+        #seccion4 .diseño-carta { background-color: #f1f2f6; border-color: #ced6e0; color: #2f3542; box-shadow: none; }
+        .contenedor-notas-adicionales { margin-top: 30px; background: rgba(255,255,255,0.1); padding: 20px; border-radius: 15px; }
+        .nota-item-s4 {
+            background: white; padding: 15px; margin-bottom: 10px; border-radius: 8px;
+            color: #2d3436; display: flex; justify-content: space-between; align-items: center;
+        }
+        .btn-accion-s4 { cursor: pointer; border: none; background: transparent; font-size: 1.2rem; }
+        .contenedor-video { margin-top: 2.5rem; text-align: center; }
+        .contenedor-video video { max-width: 100%; border-radius: 12px; box-shadow: 0 15px 35px rgba(0,0,0,0.3); }
+
+        /* ===== LÍNEA DE TIEMPO ===== */
+        .timeline-container {
+            position: relative; max-width: 900px; margin: 3rem auto; padding: 2rem 0;
+        }
+        .timeline-container::after {
+            content: ''; position: absolute; width: 4px;
+            background: linear-gradient(to bottom, var(--rosado-suave), var(--rosado-principal), var(--rosado-suave));
+            top: 0; bottom: 0; left: 50%; margin-left: -2px; border-radius: 5px;
+        }
+        .timeline-item {
+            padding: 10px 40px; position: relative; background-color: inherit;
+            width: 50%; box-sizing: border-box; animation: fadeIn 0.8s ease;
+        }
+        .timeline-item.left { left: 0; }
+        .timeline-item.right { left: 50%; }
+        .timeline-dot {
+            position: absolute; width: 20px; height: 20px; background-color: white;
+            border: 4px solid var(--rosado-fuerte); border-radius: 50%; top: 20px; z-index: 1;
+            box-shadow: 0 0 10px rgba(245,0,87,0.4);
+        }
+        .timeline-item.left .timeline-dot { right: -12px; }
+        .timeline-item.right .timeline-dot { left: -12px; }
+        .timeline-content {
+            padding: 25px; background: var(--blanco-transparente); backdrop-filter: blur(10px);
+            border-radius: 16px; border: 1px solid rgba(255,255,255,0.8); position: relative;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.06); transition: transform 0.3s ease;
+        }
+        .timeline-content:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        .timeline-date {
+            color: var(--rosado-fuerte); font-weight: 700; font-size: 0.9rem;
+            letter-spacing: 1px; text-transform: uppercase; margin-bottom: 10px; display: block;
+        }
+        .timeline-content h3 { margin: 0 0 10px 0; color: var(--texto-oscuro); font-size: 1.4rem; }
+        .timeline-content p { color: var(--texto-claro); font-size: 0.95rem; line-height: 1.6; margin-bottom: 0; }
+        .timeline-img {
+            width: 100%; max-height: 250px; object-fit: cover; border-radius: 10px;
+            margin-bottom: 15px; border: 3px solid white; box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .timeline-btn-delete {
+            position: absolute; top: 15px; right: 15px; background: rgba(255,23,68,0.1);
+            border: none; color: var(--rojo-vibrante); width: 30px; height: 30px; border-radius: 50%;
+            display: flex; justify-content: center; align-items: center; cursor: pointer; transition: all 0.2s;
+        }
+        .timeline-btn-delete:hover { background: var(--rojo-vibrante); color: white; transform: scale(1.1); }
+        @media screen and (max-width: 768px) {
+            .timeline-container::after { left: 31px; }
+            .timeline-item { width: 100%; padding-left: 70px; padding-right: 15px; }
+            .timeline-item.right { left: 0; }
+            .timeline-item.left .timeline-dot,
+            .timeline-item.right .timeline-dot { left: 21px; }
+        }
+
+        /* ===== MODALES ===== */
+        .modal-capa {
+            display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(0,0,0,0.5); backdrop-filter: blur(5px); z-index: 100;
+            justify-content: center; align-items: center;
+        }
+        .modal-caja {
+            background: white; padding: 2.5rem; border-radius: 20px; text-align: center;
+            width: 90%; max-width: 420px; box-shadow: 0 25px 50px rgba(0,0,0,0.2); animation: fadeIn 0.3s ease;
+        }
+        .modal-caja h2, .modal-caja h3 { margin-top: 0; color: var(--texto-oscuro); font-weight: 600; }
+        .modal-caja input, .modal-caja textarea {
+            font-family: 'Poppins', sans-serif; display: block; width: 100%; box-sizing: border-box;
+            margin: 15px 0; padding: 12px 15px; border: 2px solid #edf2f7; border-radius: 10px;
+            font-size: 1rem; background: #f8fafc; transition: border-color 0.3s; outline: none;
+        }
+        .modal-caja input:focus, .modal-caja textarea:focus { border-color: var(--rosado-principal); background: white; }
+        .modal-caja textarea { height: 120px; resize: none; }
+        .botones-modal { display: flex; gap: 10px; justify-content: center; margin-top: 1rem; }
+        .modal-caja button {
+            font-family: 'Poppins', sans-serif; font-weight: 500; padding: 12px 25px;
+            border: none; border-radius: 10px; cursor: pointer; font-size: 1rem; transition: all 0.3s; flex: 1;
+        }
+        .btn-guardar { background: var(--rosado-principal); color: white; box-shadow: 0 4px 10px rgba(255,128,171,0.3); }
+        .btn-guardar:hover { background: var(--rosado-fuerte); }
+        .btn-cancelar { background: #e2e8f0; color: var(--texto-oscuro); }
+        .btn-cancelar:hover { background: #cbd5e1; }
+
+        /* ===== REPRODUCTOR DE MÚSICA ===== */
+        .reproductor-musica {
+            position: fixed; bottom: 25px; right: 25px; z-index: 1000;
+            background: rgba(255,255,255,0.85); backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,128,171,0.4); border-radius: 50px;
+            padding: 10px 25px 10px 10px; display: flex; align-items: center; gap: 15px;
+            box-shadow: 0 15px 35px rgba(245,0,87,0.15); transition: transform 0.3s ease;
+        }
+        .reproductor-musica:hover { transform: translateY(-5px); }
+        .disco-vinilo {
+            width: 45px; height: 45px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--rosado-fuerte), var(--rosado-principal));
+            display: flex; justify-content: center; align-items: center;
+            animation: girarDisco 3s linear infinite; animation-play-state: paused;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1); border: 2px solid white;
+        }
+        .disco-vinilo::after { content: ''; width: 12px; height: 12px; background: white; border-radius: 50%; }
+        .disco-vinilo.reproduciendo { animation-play-state: running; }
+        @keyframes girarDisco { 100% { transform: rotate(360deg); } }
+        .info-cancion { display: flex; flex-direction: column; width: 140px; }
+        .lbl-rep { font-size: 0.65rem; color: var(--texto-claro); text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
+        .nombre-cancion { font-size: 0.85rem; font-weight: 600; color: var(--texto-oscuro); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .controles-musica { display: flex; gap: 8px; align-items: center; }
+        .controles-musica button {
+            background: transparent; border: none; font-size: 1.2rem; cursor: pointer;
+            color: var(--rosado-fuerte); transition: transform 0.2s;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .controles-musica button:hover { transform: scale(1.15); }
+        .btn-play { background: var(--rosado-suave) !important; width: 35px; height: 35px; border-radius: 50%; }
+        @media (max-width: 600px) {
+            .reproductor-musica { bottom: 15px; right: 15px; left: 15px; justify-content: space-between; border-radius: 20px; }
+            .info-cancion { width: auto; flex-grow: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Fondo collage -->
+    <div class="fondo-collage">
+        <img src="imagenes/amor1.jpg" alt="Fondo 1">
+        <img src="imagenes/amor11.JPG" alt="Fondo 2">
+        <img src="imagenes/amor3.jpg" alt="Fondo 3">
+        <img src="imagenes/amor4.jpg" alt="Fondo 4">
+    </div>
+
+    <div id="contenedor-corazones"></div>
+
+    <!-- Modal: Login -->
+    <div id="login-modal" class="modal-capa">
+        <div class="modal-caja">
+            <h2>Acceso Restringido</h2>
+            <input type="text" id="usuario" placeholder="Usuario">
+            <input type="password" id="contrasena" placeholder="Contraseña">
+            <div class="botones-modal">
+                <button class="btn-cancelar" onclick="cerrarLogin()">Cancelar</button>
+                <button class="btn-guardar" style="background:#636e72;" onclick="verificarLogin()">Entrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Calendario -->
+    <div id="calendario-modal" class="modal-capa">
+        <div class="modal-caja">
+            <h3>Fecha: <span id="modal-fecha-texto" style="color:var(--rosado-fuerte);"></span></h3>
+            <textarea id="modal-fecha-nota" placeholder="Escribe aquí nuestro recuerdo de este día..."></textarea>
+            <div class="botones-modal">
+                <button class="btn-cancelar" onclick="cerrarModalCalendario()">Cancelar</button>
+                <button class="btn-guardar" onclick="guardarNotaCalendario()">Guardar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Timeline -->
+    <div id="modal-timeline" class="modal-capa">
+        <div class="modal-caja" style="max-width:450px;">
+            <h3>Agregar Nuevo Recuerdo</h3>
+            <input type="month" id="fecha-timeline" min="2022-01" required>
+            <input type="text" id="titulo-timeline" placeholder="Título del recuerdo">
+            <textarea id="desc-timeline" placeholder="Cuenta un poco sobre este momento..." style="height:100px;"></textarea>
+            <input type="file" id="foto-timeline" style="background:white; border:1px dashed var(--rosado-principal);">
+            <small style="color:var(--texto-claro); display:block; margin-top:4px;">Cualquier imagen: JPG, PNG, WEBP, HEIC, GIF, BMP…</small>
+            <div class="botones-modal">
+                <button class="btn-cancelar" onclick="cerrarModalTimeline()">Cancelar</button>
+                <button class="btn-guardar" onclick="guardarEventoTimeline()">Guardar en la historia</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Nueva Carta -->
+    <div id="modal-crear-carta" class="modal-capa">
+        <div class="modal-caja" style="max-width:550px;">
+            <h3>Sellar una nueva memoria</h3>
+            <input type="hidden" id="index-edicion" value="">
+            <input type="text" id="titulo-nueva-carta" placeholder="Título (ej. Feliz aniversario...)">
+            <textarea id="texto-nueva-carta" placeholder="Escribe aquí tu carta desde el corazón..." style="height:180px;"></textarea>
+            <div class="botones-modal">
+                <button class="btn-cancelar" onclick="cerrarModalCrearCarta()">Cancelar</button>
+                <button class="btn-guardar" onclick="guardarNuevaCarta()">Guardar Carta</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Agregar Foto -->
+    <div id="modal-agregar-foto" class="modal-capa">
+        <div class="modal-caja" style="max-width:450px;">
+            <h3>Agregar Nuevo Recuerdo Fotográfico</h3>
+            <input type="file" id="foto-archivo" style="background:white; border:1px dashed var(--rosado-principal); margin:15px 0; padding:12px 15px; width:100%; box-sizing:border-box;">
+            <small style="color:var(--texto-claro);">Acepta cualquier formato de imagen (JPG, PNG, WEBP, HEIC, GIF, BMP…)</small>
+            <textarea id="foto-nota" placeholder="Escribe una nota especial para esta foto..." style="height:100px;"></textarea>
+            <div class="botones-modal">
+                <button class="btn-cancelar" onclick="cerrarModalFoto()">Cancelar</button>
+                <button class="btn-guardar" onclick="guardarNuevaFoto()">Guardar Foto</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Ver Foto -->
+    <div id="modal-ver-foto" class="modal-capa" onclick="document.getElementById('modal-ver-foto').style.display='none'">
+        <div class="modal-caja" style="max-width:500px; padding:2rem;" onclick="event.stopPropagation()">
+            <img id="modal-ver-foto-img" src="" style="width:100%; max-height:350px; object-fit:contain; border-radius:12px; border:4px solid white; box-shadow:0 5px 15px rgba(0,0,0,0.1); margin-bottom:15px;">
+            <div id="modal-ver-foto-nota" class="diseño-carta" style="font-size:1.1rem; padding:1.5rem; text-align:left; max-height:150px; overflow-y:auto; white-space:pre-wrap;"></div>
+            <div class="botones-modal" style="margin-top:15px;">
+                <button class="btn-cancelar" onclick="document.getElementById('modal-ver-foto').style.display='none'">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <header>
+        <h1>NUESTRO GRAN FUTURO JUNTOS...</h1>
+    </header>
+
+    <nav>
+        <button class="btn-inicio" onclick="mostrarSeccion('inicio')">Inicio</button>
+        <button onclick="mostrarSeccion('seccion1')">una carta de amor para mi princesa</button>
+        <button onclick="mostrarSeccion('seccion2')">fotos de nuestros recuerdos</button>
+        <button onclick="mostrarSeccion('seccion3')">fechas importantes para nosotros</button>
+        <button onclick="abrirLogin()">un mensaje para no perderte</button>
+        <button onclick="mostrarSeccion('seccion5')">línea de tiempo</button>
+    </nav>
+
+    <main>
+        <!-- INICIO -->
+        <section id="inicio" class="seccion activa">
+            <div class="contador-amor-container">
+                <div class="contador-titulo">Tiempo amándonos sin parar</div>
+                <div class="contador-grid">
+                    <div class="unidad-tiempo"><span class="numero" id="anios-val">0</span><span class="etiqueta">Años</span></div>
+                    <div class="unidad-tiempo"><span class="numero" id="meses-val">0</span><span class="etiqueta">Meses</span></div>
+                    <div class="unidad-tiempo"><span class="numero" id="dias-val">0</span><span class="etiqueta">Días</span></div>
+                    <div class="unidad-tiempo"><span class="numero" id="horas-val">00</span><span class="etiqueta">Horas</span></div>
+                    <div class="unidad-tiempo"><span class="numero" id="min-val">00</span><span class="etiqueta">Minutos</span></div>
+                    <div class="unidad-tiempo"><span class="numero" id="seg-val">00</span><span class="etiqueta">Segundos</span></div>
+                </div>
+            </div>
+            <video controls>
+                <source src="imagenes/amor video3.mp4" type="video/mp4">
+            </video>
+        </section>
+
+        <!-- CARTAS -->
+        <section id="seccion1" class="seccion">
+            <h2 class="titulo-seccion" style="margin-bottom:1rem; text-align:left;">Nuestras Cartas</h2>
+            <div class="modulo-cartas-ui">
+                <div class="area-lectura">
+                    <div class="sobre-elegante">
+                        <div id="pantalla-lectura-carta" class="texto-animado cursor-blink"></div>
+                    </div>
+                    <div class="foto-carta-container">
+                        <img src="imagenes/amor5.jpg" alt="Nuestra Foto Especial">
+                    </div>
+                </div>
+                <div class="panel-lateral-cartas">
+                    <h3 style="margin-top:0; margin-bottom:1rem; color:var(--rosado-fuerte); font-weight:600; text-align:center;">Cartas Guardadas</h3>
+                    <ul class="lista-cartas-ul" id="contenedor-lista-cartas"></ul>
+                    <button class="btn-guardar" style="width:100%;" onclick="abrirModalCrearCarta()">+ Escribir Nueva Carta</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOTOS -->
+        <section id="seccion2" class="seccion">
+            <h2 class="titulo-seccion">junto al amor de mi vida</h2>
+            <div style="text-align:center; margin-bottom:2rem;">
+                <button class="btn-guardar" style="font-size:1.1rem; padding:12px 25px;" onclick="abrirModalFoto()">📸 + Añadir Nueva Foto</button>
+            </div>
+            <div class="album-grid" id="contenedor-album"></div>
+        </section>
+
+        <!-- CALENDARIO -->
+        <section id="seccion3" class="seccion">
+            <h2 class="titulo-seccion">fechas importantes para nosotros</h2>
+            <div class="calendario-header">
+                <select id="mes-selector" onchange="cambiarMes()"></select>
+                <select id="anio-selector" onchange="cambiarMes()"></select>
+            </div>
+            <div class="calendario-ui">
+                <div>
+                    <div class="dias-semana-grid">
+                        <div>D</div><div>L</div><div>M</div><div>M</div><div>J</div><div>V</div><div>S</div>
+                    </div>
+                    <div class="mes-grid" id="cuadricula-dias"></div>
+                </div>
+                <div>
+                    <p style="color:var(--rosado-fuerte); font-weight:600; margin-top:0;">Nuestros recuerdos guardados:</p>
+                    <div class="panel-notas" id="lista-notas"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RECUÉRDAME (SECCIÓN 4) -->
+        <section id="seccion4" class="seccion">
+            <div class="diseño-carta">amor, este apartado es para recordame que no te tengo que perder, pasoe lo que pase, siempre seras tu, no quiero que otra mujer me toque si no lo haces tu, te amo con todo mi corazon, y gracias mil gracias por darme ese placer de estar siempre a tu lado. Eyffer no sea cruel con ella, te ama y daría la vida por ti, la cuestión es que no aprendo, pero juro, te juro que cambiare por nosotros, por un futuro lleno de amor con una persona que se levante junto conmigo cada mañana. te amo mi vida...</div>
+            <div class="contenedor-notas-adicionales">
+                <h3 style="color:white;">notas en la que nos ayudemos</h3>
+                <textarea id="input-nueva-nota-s4" style="width:100%; height:60px; border-radius:8px; padding:10px;" placeholder="Escribe algo importante..."></textarea>
+                <button class="btn-guardar" onclick="guardarNotaS4()" style="margin-top:10px; padding:8px 20px;">Agregar Nota</button>
+                <div id="lista-notas-s4" style="margin-top:20px;"></div>
+            </div>
+            <div class="contenedor-video">
+                <video width="720" controls>
+                    <source src="imagenes/amor video1.mp4" type="video/mp4">
+                </video>
+            </div>
+        </section>
+
+        <!-- TIMELINE -->
+        <section id="seccion5" class="seccion">
+            <h2 class="titulo-seccion">Nuestra Historia en el Tiempo</h2>
+            <div style="text-align:center; margin-bottom:2rem;">
+                <button class="btn-guardar" style="font-size:1.1rem; padding:15px 30px;" onclick="abrirModalTimeline()">✨ + Añadir Nuevo Recuerdo</button>
+            </div>
+            <div class="timeline-container" id="contenedor-timeline"></div>
+        </section>
+    </main>
+
+    <!-- Reproductor de Música -->
+    <div class="reproductor-musica">
+        <div class="disco-vinilo" id="disco-animacion"></div>
+        <div class="info-cancion">
+            <span class="lbl-rep">Reproduciendo</span>
+            <span class="nombre-cancion" id="titulo-cancion">Cargando...</span>
+        </div>
+        <div class="controles-musica">
+            <button onclick="document.getElementById('input-audio').click()" title="Añadir Música">➕</button>
+            <input type="file" id="input-audio" accept="audio/*" style="display:none" onchange="agregarCancionUsuario(event)">
+            <button onclick="eliminarCancionActual()" title="Quitar Canción Actual">🗑</button>
+            <button onclick="cambiarCancion(-1)" title="Anterior">⏮</button>
+            <button class="btn-play" id="btn-play-pause" onclick="togglePlay()" title="Reproducir">▶</button>
+            <button onclick="cambiarCancion(1)" title="Siguiente">⏭</button>
+        </div>
+        <audio id="reproductor-audio" onended="cambiarCancion(1)"></audio>
+    </div>
+
+    <!-- ===== LÓGICA PRINCIPAL ===== -->
+    <script>
+        // ─── 1. CONTADOR DE AMOR ─────────────────────────────────────────────────
+        const fechaInicio = new Date('2025-04-06T00:00:00');
+
+        function actualizarContador() {
+            const ahora = new Date();
+            let anios = ahora.getFullYear() - fechaInicio.getFullYear();
+            let meses = ahora.getMonth() - fechaInicio.getMonth();
+            let dias  = ahora.getDate() - fechaInicio.getDate();
+
+            if (dias < 0) {
+                meses--;
+                dias += new Date(ahora.getFullYear(), ahora.getMonth(), 0).getDate();
+            }
+            if (meses < 0) { anios--; meses += 12; }
+
+            document.getElementById('anios-val').innerText = anios;
+            document.getElementById('meses-val').innerText = meses;
+            document.getElementById('dias-val').innerText  = dias;
+            document.getElementById('horas-val').innerText = ahora.getHours().toString().padStart(2, '0');
+            document.getElementById('min-val').innerText   = ahora.getMinutes().toString().padStart(2, '0');
+            document.getElementById('seg-val').innerText   = ahora.getSeconds().toString().padStart(2, '0');
+        }
+        actualizarContador();
+        setInterval(actualizarContador, 1000);
+
+
+        // ─── 2. REPRODUCTOR DE MÚSICA ────────────────────────────────────────────
+        let playlist = [
+            { titulo: "Nuestra canción especial", src: "cancion1.mp3", firebaseId: null },
+            { titulo: "Recuerdos contigo",         src: "cancion2.mp3", firebaseId: null },
+            { titulo: "Melodía de amor",           src: "cancion3.mp3", firebaseId: null }
+        ];
+        let indiceCancionActual = 0;
+        const reproductorAudio = document.getElementById('reproductor-audio');
+        const btnPlayPause    = document.getElementById('btn-play-pause');
+        const tituloCancion   = document.getElementById('titulo-cancion');
+        const discoAnimacion  = document.getElementById('disco-animacion');
+
+        function cargarCancion(indice) {
+            if (!playlist.length) return;
+            reproductorAudio.src = playlist[indice].src;
+            tituloCancion.innerText = playlist[indice].titulo;
+        }
+
+        function togglePlay() {
+            if (!playlist.length) return;
+            if (reproductorAudio.paused) {
+                if (!reproductorAudio.src || reproductorAudio.src === window.location.href) cargarCancion(indiceCancionActual);
+                reproductorAudio.play()
+                    .then(() => { btnPlayPause.innerText = "⏸"; discoAnimacion.classList.add('reproduciendo'); })
+                    .catch(() => {});
+            } else {
+                reproductorAudio.pause();
+                btnPlayPause.innerText = "▶";
+                discoAnimacion.classList.remove('reproduciendo');
+            }
+        }
+
+        function cambiarCancion(direccion) {
+            if (!playlist.length) return;
+            indiceCancionActual = (indiceCancionActual + direccion + playlist.length) % playlist.length;
+            cargarCancion(indiceCancionActual);
+            if (!reproductorAudio.paused || btnPlayPause.innerText === "⏸") reproductorAudio.play().catch(() => {});
+        }
+
+        async function agregarCancionUsuario(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = async function(e) {
+                const nuevaCancion = { titulo: file.name.replace(/\.[^/.]+$/, ""), src: e.target.result };
+                // Guardar en Firebase
+                try {
+                    await esperarFirebase();
+                    const docRef = await window.db.collection("playlist_musica").add({ titulo: nuevaCancion.titulo, src: nuevaCancion.src });
+                    nuevaCancion.firebaseId = docRef.id;
+                } catch (err) { console.error("Error guardando canción:", err); }
+
+                playlist.push(nuevaCancion);
+                indiceCancionActual = playlist.length - 1;
+                cargarCancion(indiceCancionActual);
+                if (reproductorAudio.paused) togglePlay();
+                document.getElementById('input-audio').value = "";
+            };
+            reader.readAsDataURL(file);
+        }
+
+        async function eliminarCancionActual() {
+            if (!playlist.length) return;
+            const cancion = playlist[indiceCancionActual];
+            // Borrar de Firebase si tiene ID
+            if (cancion.firebaseId) {
+                try {
+                    await esperarFirebase();
+                    await window.db.collection("playlist_musica").doc(cancion.firebaseId).delete();
+                } catch (err) { console.error("Error borrando canción:", err); }
+            }
+            playlist.splice(indiceCancionActual, 1);
+            if (!playlist.length) {
+                reproductorAudio.src = "";
+                tituloCancion.innerText = "Sin música";
+                reproductorAudio.pause();
+                btnPlayPause.innerText = "▶";
+                discoAnimacion.classList.remove('reproduciendo');
+            } else {
+                if (indiceCancionActual >= playlist.length) indiceCancionActual = 0;
+                cargarCancion(indiceCancionActual);
+                if (!reproductorAudio.paused || btnPlayPause.innerText === "⏸") reproductorAudio.play().catch(() => {});
+            }
+        }
+
+        cargarCancion(0);
+
+
+        // ─── 3. CARTAS DE AMOR ───────────────────────────────────────────────────
+        const cartaOriginalTexto = `hola amor\nte amo con todo mi corazón nunca olvidare la primera vez que nos besamos, que nos vimos, que sentimos, recuerdo nuestros días en 4 y 5 grado de secundaria...`;
+        let arrayCartasCustom = [];
+        let timerEscritura;
+
+        function escribirTextoAnimado(texto) {
+            const pantalla = document.getElementById('pantalla-lectura-carta');
+            pantalla.innerText = '';
+            clearInterval(timerEscritura);
+            let i = 0;
+            timerEscritura = setInterval(() => {
+                if (i < texto.length) { pantalla.innerText += texto.charAt(i); i++; }
+                else clearInterval(timerEscritura);
+            }, 35);
+        }
+
+        function renderizarListaCartas() {
+            const lista = document.getElementById('contenedor-lista-cartas');
+            lista.innerHTML = '';
+            // Carta original fija
+            const liPrincipal = document.createElement('li');
+            liPrincipal.innerHTML = '💌 <strong>La primera carta</strong>';
+            liPrincipal.onclick = () => escribirTextoAnimado(cartaOriginalTexto);
+            lista.appendChild(liPrincipal);
+            // Cartas de Firebase
+            arrayCartasCustom.forEach((carta, index) => {
+                const li = document.createElement('li');
+                li.style.cssText = "display:flex; justify-content:space-between; align-items:center;";
+                li.innerHTML = `
+                    <span onclick="escribirTextoAnimado(arrayCartasCustom[${index}].texto)" style="cursor:pointer; flex-grow:1;">💌 ${carta.titulo}</span>
+                    <div style="display:flex; gap:5px;">
+                        <button onclick="editarCarta(${index})" style="cursor:pointer; border:none; background:none;">✏️</button>
+                        <button onclick="borrarCarta('${carta.id}', ${index})" style="cursor:pointer; border:none; background:none;">🗑️</button>
+                    </div>`;
+                lista.appendChild(li);
+            });
+        }
+
+        function abrirModalCrearCarta(index = null) {
+            if (index !== null) {
+                document.getElementById('titulo-nueva-carta').value = arrayCartasCustom[index].titulo;
+                document.getElementById('texto-nueva-carta').value = arrayCartasCustom[index].texto;
+                document.getElementById('index-edicion').value = index;
+            } else {
+                document.getElementById('titulo-nueva-carta').value = '';
+                document.getElementById('texto-nueva-carta').value = '';
+                document.getElementById('index-edicion').value = '';
+            }
+            document.getElementById('modal-crear-carta').style.display = 'flex';
+        }
+        function cerrarModalCrearCarta() { document.getElementById('modal-crear-carta').style.display = 'none'; }
+
+        async function guardarNuevaCarta() {
+            const titulo = document.getElementById('titulo-nueva-carta').value.trim();
+            const texto  = document.getElementById('texto-nueva-carta').value.trim();
+            const indexEdicion = document.getElementById('index-edicion').value;
+            if (!titulo || !texto) { alert("Llena el título y el mensaje."); return; }
+
+            try {
+                await esperarFirebase();
+                if (indexEdicion !== "") {
+                    // Editar carta existente
+                    const cartaExistente = arrayCartasCustom[indexEdicion];
+                    await window.db.collection("cartas_amor").doc(cartaExistente.id).update({ titulo, texto });
+                    arrayCartasCustom[indexEdicion] = { ...cartaExistente, titulo, texto };
+                } else {
+                    // Nueva carta
+                    const docRef = await window.db.collection("cartas_amor").add({ titulo, texto });
+                    arrayCartasCustom.push({ id: docRef.id, titulo, texto });
+                }
+                cerrarModalCrearCarta();
+                renderizarListaCartas();
+                escribirTextoAnimado(texto);
+            } catch (e) { console.error("Error guardando carta:", e); alert("Error al guardar."); }
+        }
+
+        function editarCarta(index) { abrirModalCrearCarta(index); }
+
+        async function borrarCarta(id, index) {
+            if (!confirm("¿Borrar esta carta?")) return;
+            await borrarDeFirebase("cartas_amor", id, arrayCartasCustom, index, renderizarListaCartas);
+        }
+
+        renderizarListaCartas();
+
+
+        // ─── 4. UI: SECCIONES Y CORAZONES ───────────────────────────────────────
+        function mostrarSeccion(id) {
+            document.querySelectorAll('.seccion').forEach(sec => sec.classList.remove('activa'));
+            document.getElementById(id).classList.add('activa');
+            if (id === 'seccion3') renderizarDias();
+            if (id === 'seccion2') renderizarAlbum();
+            if (id === 'seccion1' && document.getElementById('pantalla-lectura-carta').innerText === '') {
+                escribirTextoAnimado(cartaOriginalTexto);
+            }
+        }
+
+        function abrirLogin() { document.getElementById('login-modal').style.display = 'flex'; }
+        function cerrarLogin() { document.getElementById('login-modal').style.display = 'none'; }
+        function verificarLogin() {
+            if (document.getElementById('usuario').value === 'hellokitty' && document.getElementById('contrasena').value === 'xia') {
+                cerrarLogin();
+                mostrarSeccion('seccion4');
+                document.getElementById('usuario').value = '';
+                document.getElementById('contrasena').value = '';
+            } else {
+                alert('Usuario o contraseña incorrectos.');
+            }
+        }
+
+        document.addEventListener('click', function(e) {
+            if (e.target.closest('button, a, input, textarea')) return;
+            const el = document.createElement('div');
+            el.classList.add('corazon-click');
+            el.innerHTML = '❤';
+            el.style.color = ['#ff1744','#ff80ab','#f50057','#d50000'][Math.floor(Math.random() * 4)];
+            el.style.left = e.clientX + 'px';
+            el.style.top  = e.clientY + 'px';
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 1000);
+        });
+
+        setInterval(() => {
+            const el = document.createElement('div');
+            el.classList.add('corazon');
+            el.innerHTML = '❤';
+            el.style.left = Math.random() * 100 + 'vw';
+            el.style.color = ['#ff1744','#ff80ab','#f50057','#ffe6eb'][Math.floor(Math.random() * 4)];
+            el.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            el.style.animationDuration = (Math.random() * 4 + 3) + 's';
+            document.getElementById('contenedor-corazones').appendChild(el);
+            setTimeout(() => el.remove(), 7000);
+        }, 400);
+
+
+        // ─── 5. CALENDARIO ───────────────────────────────────────────────────────
+        const mesesNombres = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+        const mesSelector     = document.getElementById('mes-selector');
+        const anioSelector    = document.getElementById('anio-selector');
+        const cuadriculaDias  = document.getElementById('cuadricula-dias');
+        const listaNotas      = document.getElementById('lista-notas');
+        let fechaSeleccionadaGlobal = "";
+        let baseDatosNotas = {}; // { "YYYY-MM-DD": { nota, id } }
+        const fechaActual = new Date();
+        let mesActual  = fechaActual.getMonth();
+        let anioActual = fechaActual.getFullYear();
+
+        mesesNombres.forEach((nombre, index) => {
+            const opt = document.createElement('option');
+            opt.value = index; opt.innerText = nombre;
+            if (index === mesActual) opt.selected = true;
+            mesSelector.appendChild(opt);
+        });
+        for (let a = 2020; a <= anioActual + 5; a++) {
+            const opt = document.createElement('option');
+            opt.value = a; opt.innerText = a;
+            if (a === anioActual) opt.selected = true;
+            anioSelector.appendChild(opt);
+        }
+
+        function cambiarMes() {
+            mesActual  = parseInt(mesSelector.value);
+            anioActual = parseInt(anioSelector.value);
+            renderizarDias();
+        }
+
+        function renderizarDias() {
+            cuadriculaDias.innerHTML = '';
+            const primerDia  = new Date(anioActual, mesActual, 1).getDay();
+            const totalDias  = new Date(anioActual, mesActual + 1, 0).getDate();
+            for (let v = 0; v < primerDia; v++) {
+                const div = document.createElement('div'); div.classList.add('dia', 'vacio'); cuadriculaDias.appendChild(div);
+            }
+            for (let d = 1; d <= totalDias; d++) {
+                const btn = document.createElement('div'); btn.classList.add('dia'); btn.innerText = d;
+                const llave = `${anioActual}-${String(mesActual + 1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+                if (baseDatosNotas[llave]) btn.classList.add('con-evento');
+                btn.onclick = () => abrirModalCalendario(d, llave);
+                cuadriculaDias.appendChild(btn);
+            }
+            actualizarPanelNotasGlobal();
+        }
+
+        function abrirModalCalendario(dia, llave) {
+            fechaSeleccionadaGlobal = llave;
+            document.getElementById('modal-fecha-texto').innerText = `${dia} de ${mesesNombres[mesActual]} del ${anioActual}`;
+            const entrada = baseDatosNotas[llave];
+            document.getElementById('modal-fecha-nota').value = entrada ? entrada.nota : "";
+            document.getElementById('calendario-modal').style.display = 'flex';
+        }
+        function cerrarModalCalendario() { document.getElementById('calendario-modal').style.display = 'none'; }
+
+        async function guardarNotaCalendario() {
+            const textoNota = document.getElementById('modal-fecha-nota').value.trim();
+            const entradaExistente = baseDatosNotas[fechaSeleccionadaGlobal];
+            try {
+                await esperarFirebase();
+                if (textoNota === "") {
+                    // Borrar si existe
+                    if (entradaExistente && entradaExistente.id) {
+                        await window.db.collection("eventos_calendario").doc(entradaExistente.id).delete();
+                    }
+                    delete baseDatosNotas[fechaSeleccionadaGlobal];
+                } else if (entradaExistente && entradaExistente.id) {
+                    // Actualizar
+                    await window.db.collection("eventos_calendario").doc(entradaExistente.id).update({ nota: textoNota });
+                    baseDatosNotas[fechaSeleccionadaGlobal].nota = textoNota;
+                } else {
+                    // Crear nuevo
+                    const docRef = await window.db.collection("eventos_calendario").add({ fecha: fechaSeleccionadaGlobal, nota: textoNota });
+                    baseDatosNotas[fechaSeleccionadaGlobal] = { nota: textoNota, id: docRef.id };
+                }
+            } catch (e) { console.error("Error calendario:", e); }
+            cerrarModalCalendario();
+            renderizarDias();
+        }
+
+        async function borrarNotaCalendario(llave) {
+            if (!confirm("¿Borrar este recuerdo?")) return;
+            const entrada = baseDatosNotas[llave];
+            if (entrada && entrada.id) {
+                try {
+                    await esperarFirebase();
+                    await window.db.collection("eventos_calendario").doc(entrada.id).delete();
+                } catch (e) { console.error(e); }
+            }
+            delete baseDatosNotas[llave];
+            renderizarDias();
+        }
+
+        function actualizarPanelNotasGlobal() {
+            listaNotas.innerHTML = '';
+            const llaves = Object.keys(baseDatosNotas).sort();
+            if (!llaves.length) {
+                listaNotas.innerHTML = '<p style="color:#aaa; text-align:center; font-style:italic;">No hay fechas guardadas aún.</p>';
+                return;
+            }
+            llaves.forEach(llave => {
+                const [anio, mes, dia] = llave.split('-');
+                const div = document.createElement('div'); div.classList.add('nota-item');
+                div.innerHTML = `<strong>${parseInt(dia)} de ${mesesNombres[parseInt(mes)-1]}, ${anio}:</strong><br>${baseDatosNotas[llave].nota}`;
+                const accionesDiv = document.createElement('div'); accionesDiv.classList.add('acciones-nota');
+                const btnEditar = document.createElement('button'); btnEditar.classList.add('btn-accion-nota','btn-editar-nota');
+                btnEditar.innerText = '✏ Editar'; btnEditar.onclick = () => abrirModalCalendario(parseInt(dia), llave);
+                const btnBorrar = document.createElement('button'); btnBorrar.classList.add('btn-accion-nota','btn-borrar-nota');
+                btnBorrar.innerText = '🗑 Borrar'; btnBorrar.onclick = () => borrarNotaCalendario(llave);
+                accionesDiv.appendChild(btnEditar); accionesDiv.appendChild(btnBorrar);
+                div.appendChild(accionesDiv); listaNotas.appendChild(div);
+            });
+        }
+        renderizarDias();
+
+
+        // ─── UTILIDAD: IMÁGENES (rápido + cualquier formato) ─────────────────────
+        const EXTENSIONES_IMAGEN = /\.(jpe?g|png|gif|webp|bmp|svg|avif|heic|heif|tiff?|ico)$/i;
+
+        function esArchivoImagen(file) {
+            if (!file) return false;
+            if (file.type && file.type.startsWith("image/")) return true;
+            if (EXTENSIONES_IMAGEN.test(file.name)) return true;
+            return file.type === "" || file.type === "application/octet-stream";
+        }
+
+        function prepararImagenRapida(file) {
+            const maxLado = 1200;
+            const calidad = 0.78;
+
+            return new Promise((resolve, reject) => {
+                const url = URL.createObjectURL(file);
+                const img = new Image();
+                img.onload = () => {
+                    URL.revokeObjectURL(url);
+                    let w = img.naturalWidth;
+                    let h = img.naturalHeight;
+                    if (w > maxLado || h > maxLado) {
+                        if (w >= h) { h = Math.round(h * maxLado / w); w = maxLado; }
+                        else { w = Math.round(w * maxLado / h); h = maxLado; }
+                    }
+                    const canvas = document.createElement("canvas");
+                    canvas.width = w;
+                    canvas.height = h;
+                    canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+                    try {
+                        resolve(canvas.toDataURL("image/jpeg", calidad));
+                    } catch {
+                        leerArchivoComoDataURL(file).then(resolve).catch(reject);
+                    }
+                };
+                img.onerror = () => {
+                    URL.revokeObjectURL(url);
+                    leerArchivoComoDataURL(file).then(resolve).catch(reject);
+                };
+                img.src = url;
+            });
+        }
+
+        function leerArchivoComoDataURL(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = () => reject(new Error("No se pudo leer el archivo."));
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function subirFotoAFirestore(coleccion, datos) {
+            await esperarFirebase();
+            const { id: _id, _preview, ...payload } = datos;
+            const docRef = await window.db.collection(coleccion).add(payload);
+            return docRef.id;
+        }
+
+        // ─── 6. LÍNEA DE TIEMPO ──────────────────────────────────────────────────
+        let timelineData = [];
+
+        function renderizarTimeline() {
+            const contenedor = document.getElementById('contenedor-timeline');
+            contenedor.innerHTML = '';
+            timelineData.sort((a, b) => new Date(a.fecha) - new Date(b.fecha));
+            const meses = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+            timelineData.forEach((evento, index) => {
+                const [year, month] = evento.fecha.split('-');
+                const fechaFormateada = `${meses[parseInt(month)-1]} ${year}`;
+                const imgHtml = evento.foto ? `<img src="${evento.foto}" class="timeline-img" alt="Recuerdo">` : '';
+                const item = document.createElement('div');
+                item.className = `timeline-item ${index % 2 === 0 ? 'left' : 'right'}`;
+                item.innerHTML = `
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <button class="timeline-btn-delete" onclick="borrarEventoTimeline('${evento.id}', ${index})" title="Eliminar">🗑</button>
+                        <span class="timeline-date">${fechaFormateada}</span>
+                        <h3>${evento.titulo}</h3>
+                        ${imgHtml}
+                        <p>${evento.desc}</p>
+                    </div>`;
+                contenedor.appendChild(item);
+            });
+        }
+
+        function abrirModalTimeline() {
+            document.getElementById('fecha-timeline').value  = '';
+            document.getElementById('titulo-timeline').value = '';
+            document.getElementById('desc-timeline').value   = '';
+            document.getElementById('foto-timeline').value   = '';
+            document.getElementById('modal-timeline').style.display = 'flex';
+        }
+        function cerrarModalTimeline() { document.getElementById('modal-timeline').style.display = 'none'; }
+
+        async function guardarEventoTimeline() {
+            const fecha  = document.getElementById('fecha-timeline').value;
+            const titulo = document.getElementById('titulo-timeline').value;
+            const desc   = document.getElementById('desc-timeline').value;
+            const fileInput = document.getElementById('foto-timeline');
+            if (!fecha || !titulo) { alert("Por favor, ingresa al menos la fecha y el título."); return; }
+
+            const archivo = fileInput.files && fileInput.files[0];
+            if (archivo && !esArchivoImagen(archivo)) {
+                alert("El archivo debe ser una imagen (JPG, PNG, WEBP, HEIC, GIF, BMP, etc.).");
+                return;
+            }
+
+            cerrarModalTimeline();
+
+            let fotoPreview = null;
+            if (archivo) fotoPreview = URL.createObjectURL(archivo);
+
+            const tempId = "tmp_" + Date.now();
+            const nuevoEvento = { id: tempId, fecha, titulo, desc, foto: fotoPreview, _sincronizando: true };
+            timelineData.push(nuevoEvento);
+            renderizarTimeline();
+
+            try {
+                let fotoFinal = null;
+                if (archivo) {
+                    fotoFinal = await prepararImagenRapida(archivo);
+                    if (fotoPreview) URL.revokeObjectURL(fotoPreview);
+                }
+                const paraGuardar = { fecha, titulo, desc, foto: fotoFinal };
+                const docId = await subirFotoAFirestore("historia_timeline", paraGuardar);
+                const idx = timelineData.findIndex(e => e.id === tempId);
+                if (idx >= 0) {
+                    timelineData[idx] = { id: docId, fecha, titulo, desc, foto: fotoFinal };
+                }
+                renderizarTimeline();
+            } catch (e) {
+                console.error("Error timeline:", e);
+                timelineData = timelineData.filter(e => e.id !== tempId);
+                renderizarTimeline();
+                alert("Error al guardar en la nube. Intenta de nuevo.");
+            }
+        }
+
+        async function borrarEventoTimeline(id, index) {
+            if (!confirm("¿Borrar de la historia?")) return;
+            await borrarDeFirebase("historia_timeline", id, timelineData, index, renderizarTimeline);
+        }
+
+        renderizarTimeline();
+
+
+        // ─── 7. ÁLBUM DE FOTOS ───────────────────────────────────────────────────
+        let albumFotosData = [];
+
+        const fotosDefault = [
+            { src: "imagenes/amor6.jpg",  nota: "Nuestros momentos felices juntos. ¡Te amo con todo mi corazón!" },
+            { src: "imagenes/amor8.jpg",  nota: "Cada segundo a tu lado es una hermosa aventura que guardo en mi alma." },
+            { src: "imagenes/amor12.jpg", nota: "Tu sonrisa ilumina completamente mi mundo." },
+            { src: "imagenes/amor14.JPG", nota: "Un recuerdo inolvidable grabado en el corazón." },
+            { src: "imagenes/amor4.jpg",  nota: "Siempre serás mi lugar favorito en el universo." },
+            { src: "imagenes/amor9.JPG",  nota: "Gracias por hacerme el hombre más afortunado." },
+            { src: "imagenes/amor10.JPG", nota: "Caminando juntos construyendo nuestro hermoso futuro." },
+            { src: "imagenes/amor7.JPG",  nota: "Eres y siempre serás el gran amor de mi vida." }
+        ];
+
+        function obtenerAlbumCompleto() {
+            return [...fotosDefault, ...albumFotosData];
+        }
+
+        function renderizarAlbum() {
+            const contenedor = document.getElementById('contenedor-album');
+            if (!contenedor) return;
+            contenedor.innerHTML = '';
+            const datos = obtenerAlbumCompleto();
+            datos.forEach((foto, index) => {
+                const esFotoNueva = index >= fotosDefault.length;
+                const indiceUsuario = esFotoNueva ? index - fotosDefault.length : -1;
+                const item = document.createElement('div');
+                item.className = 'album-item';
+                item.onclick = () => mostrarNotaFoto(index);
+                const btnBorrar = esFotoNueva
+                    ? `<button class="album-btn-delete" onclick="borrarFotoAlbum(event, '${foto.id || ''}', ${indiceUsuario})" title="Eliminar foto">🗑</button>`
+                    : '';
+                item.innerHTML = `${btnBorrar}<img src="${foto.src}" alt="Recuerdo">`;
+                contenedor.appendChild(item);
+            });
+        }
+
+        function abrirModalFoto() {
+            document.getElementById('foto-archivo').value = '';
+            document.getElementById('foto-nota').value = '';
+            document.getElementById('modal-agregar-foto').style.display = 'flex';
+        }
+        function cerrarModalFoto() { document.getElementById('modal-agregar-foto').style.display = 'none'; }
+
+        async function guardarNuevaFoto() {
+            const fileInput = document.getElementById('foto-archivo');
+            const nota = document.getElementById('foto-nota').value.trim();
+            const archivo = fileInput.files && fileInput.files[0];
+            if (!archivo) { alert("Selecciona una imagen."); return; }
+            if (!esArchivoImagen(archivo)) {
+                alert("Selecciona un archivo de imagen (JPG, PNG, WEBP, HEIC, GIF, BMP, etc.).");
+                return;
+            }
+
+            const notaFinal = nota || "Un hermoso momento capturado juntos.";
+            const previewUrl = URL.createObjectURL(archivo);
+            const tempId = "tmp_" + Date.now();
+
+            albumFotosData.push({ id: tempId, src: previewUrl, nota: notaFinal, _preview: true });
+            renderizarAlbum();
+            cerrarModalFoto();
+
+            try {
+                const srcComprimido = await prepararImagenRapida(archivo);
+                URL.revokeObjectURL(previewUrl);
+                const docId = await subirFotoAFirestore("album_fotos", { src: srcComprimido, nota: notaFinal });
+                const idx = albumFotosData.findIndex(f => f.id === tempId);
+                if (idx >= 0) albumFotosData[idx] = { id: docId, src: srcComprimido, nota: notaFinal };
+                renderizarAlbum();
+            } catch (e) {
+                console.error("Error guardando foto:", e);
+                albumFotosData = albumFotosData.filter(f => f.id !== tempId);
+                URL.revokeObjectURL(previewUrl);
+                renderizarAlbum();
+                alert("Error al guardar en Firebase. Revisa tu conexión y las reglas de Firestore.");
+            }
+        }
+
+        function mostrarNotaFoto(index) {
+            const foto = obtenerAlbumCompleto()[index];
+            if (!foto) return;
+            document.getElementById('modal-ver-foto-img').src = foto.src;
+            document.getElementById('modal-ver-foto-nota').innerText = foto.nota || "Este momento especial no tiene una nota guardada aún.";
+            document.getElementById('modal-ver-foto').style.display = 'flex';
+        }
+
+        async function borrarFotoAlbum(event, id, index) {
+            event.stopPropagation();
+            if (!confirm("¿Eliminar esta foto de tus recuerdos?")) return;
+            if (id) await borrarDeFirebase("album_fotos", id, albumFotosData, index, renderizarAlbum);
+        }
+
+        renderizarAlbum();
+
+
+        // ─── 8. NOTAS DE SECCIÓN 4 ───────────────────────────────────────────────
+        let notasS4 = [];
+
+        function renderizarNotasS4() {
+            const lista = document.getElementById('lista-notas-s4');
+            if (!lista) return;
+            lista.innerHTML = '';
+            notasS4.forEach((nota, index) => {
+                const div = document.createElement('div');
+                div.className = 'nota-item-s4';
+                div.innerHTML = `
+                    <span>${nota.texto}</span>
+                    <div>
+                        <button class="btn-accion-s4" onclick="editarNotaS4('${nota.id}', ${index})">✏️</button>
+                        <button class="btn-accion-s4" onclick="borrarNotaS4('${nota.id}', ${index})">🗑️</button>
+                    </div>`;
+                lista.appendChild(div);
+            });
+        }
+
+        async function guardarNotaS4() {
+            const input = document.getElementById('input-nueva-nota-s4');
+            const texto = input.value.trim();
+            if (!texto) return;
+            try {
+                await esperarFirebase();
+                const docRef = await window.db.collection("notas_seccion4").add({ texto, fecha: new Date() });
+                notasS4.push({ id: docRef.id, texto });
+                input.value = '';
+                renderizarNotasS4();
+            } catch (e) { console.error("Error guardando nota:", e); }
+        }
+
+        async function editarNotaS4(id, index) {
+            const nuevoTexto = prompt("Edita tu nota:", notasS4[index].texto);
+            if (nuevoTexto === null || nuevoTexto.trim() === "") return;
+            try {
+                await esperarFirebase();
+                await window.db.collection("notas_seccion4").doc(id).update({ texto: nuevoTexto.trim() });
+                notasS4[index].texto = nuevoTexto.trim();
+                renderizarNotasS4();
+            } catch (e) { console.error("Error editando nota:", e); }
+        }
+
+        async function borrarNotaS4(id, index) {
+            if (!confirm("¿Borrar esta nota?")) return;
+            await borrarDeFirebase("notas_seccion4", id, notasS4, index, renderizarNotasS4);
+        }
+
+        renderizarNotasS4();
+
+
+        // ─── 9. UTILIDAD: FIREBASE ───────────────────────────────────────────────
+        async function esperarFirebase() {
+            if (!window.firebaseReady) {
+                throw new Error("Firebase aún no se ha cargado. Abre la página con un servidor local (no como archivo file://).");
+            }
+            await window.firebaseReady;
+            if (!window.db) throw new Error("Firestore no está disponible.");
+        }
+
+        function mostrarErrorFirebase(error) {
+            const codigo = error?.code || "";
+            let mensaje = "No se pudo conectar con Firebase: " + (error?.message || error);
+            if (codigo === "permission-denied") {
+                mensaje = "Firestore bloqueó la operación (permission-denied).\n\n" +
+                    "En la consola de Firebase → Firestore → Reglas, permite lectura/escritura " +
+                    "para las colecciones de tu web (album_fotos, cartas_amor, etc.) o publica las reglas del archivo firestore.rules.";
+            }
+            console.error(mensaje, error);
+            alert(mensaje);
+        }
+
+        async function borrarDeFirebase(coleccion, id, array, index, renderFunc) {
+            await esperarFirebase();
+            if (!id || id === 'undefined') {
+                alert("Este elemento no está sincronizado con la nube. Refresca la página.");
+                return;
+            }
+            try {
+                await window.db.collection(coleccion).doc(id).delete();
+                array.splice(index, 1);
+                renderFunc();
+            } catch (e) {
+                console.error(e);
+                alert("Error al borrar: " + e.message);
+            }
+        }
+
+
+        // ─── 10. CARGA INICIAL DESDE FIREBASE ────────────────────────────────────
+        async function cargarDatosFirebase() {
+            if (!window.db) return;
+            try {
+                // Notas sección 4
+                const snapNotas = await window.db.collection("notas_seccion4").get();
+                notasS4 = [];
+                snapNotas.forEach(d => { notasS4.push({ id: d.id, ...d.data() }); });
+                renderizarNotasS4();
+
+                // Álbum: fotos nuevas de Firebase (las de fotosDefault siempre se mantienen)
+                const snapAlbum = await window.db.collection("album_fotos").get();
+                albumFotosData = [];
+                snapAlbum.forEach(d => { albumFotosData.push({ id: d.id, ...d.data() }); });
+                renderizarAlbum();
+
+                // Calendario
+                const snapCal = await window.db.collection("eventos_calendario").get();
+                baseDatosNotas = {};
+                snapCal.forEach(d => {
+                    const datos = d.data();
+                    baseDatosNotas[datos.fecha] = { nota: datos.nota, id: d.id };
+                });
+                renderizarDias();
+
+                // Timeline
+                const snapTime = await window.db.collection("historia_timeline").get();
+                timelineData = [];
+                snapTime.forEach(d => { timelineData.push({ id: d.id, ...d.data() }); });
+                renderizarTimeline();
+
+                // Cartas
+                const snapCartas = await window.db.collection("cartas_amor").get();
+                arrayCartasCustom = [];
+                snapCartas.forEach(d => { arrayCartasCustom.push({ id: d.id, ...d.data() }); });
+                renderizarListaCartas();
+
+                // Música (solo canciones subidas por el usuario)
+                const snapMusica = await window.db.collection("playlist_musica").get();
+                snapMusica.forEach(d => {
+                    const datos = d.data();
+                    playlist.push({ titulo: datos.titulo, src: datos.src, firebaseId: d.id });
+                });
+                cargarCancion(0);
+
+                console.log("Datos sincronizados con Firebase correctamente.");
+            } catch (e) {
+                mostrarErrorFirebase(e);
+            }
+        }
+    </script>
+
+    <!-- ===== FIREBASE conectado a miamorweb-e2a90 ===== -->
+    <script src="https://www.gstatic.com/firebasejs/11.6.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore-compat.js"></script>
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyB6QVjUFxb5SI4n8G-uP13QlCH_CB6ll4o",
+            authDomain: "miamorweb-e2a90.firebaseapp.com",
+            projectId: "miamorweb-e2a90",
+            storageBucket: "miamorweb-e2a90.firebasestorage.app",
+            messagingSenderId: "614524240837",
+            appId: "1:614524240837:web:291502018b2e23339e81ac",
+            measurementId: "G-GG5LCLXE9V"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        window.db = firebase.firestore();
+
+        window.firebaseReady = cargarDatosFirebase()
+            .then(() => {
+                console.log("Firebase conectado:", firebaseConfig.projectId);
+                return window.db;
+            })
+            .catch((err) => {
+                console.error("Error al iniciar Firebase:", err);
+                mostrarErrorFirebase(err);
+                throw err;
+            });
+    </script>
+
+</body>
+</html>
