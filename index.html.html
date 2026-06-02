@@ -174,6 +174,48 @@
         }
         .album-item:hover .album-btn-delete { opacity: 1; }
         .album-btn-delete:hover { background: var(--rojo-vibrante); transform: scale(1.1); }
+        .album-subtitulo {
+            color: var(--rosado-fuerte);
+            margin: 1.5rem 0 0.8rem;
+            text-align: left;
+            font-size: 1.15rem;
+        }
+        .detalle-card {
+            background: white;
+            border: 1px solid rgba(255, 128, 171, 0.25);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+        }
+        .detalle-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+        .detalle-acciones {
+            display: flex;
+            gap: 8px;
+            padding: 10px;
+        }
+        .detalle-acciones button {
+            flex: 1;
+            border: none;
+            border-radius: 8px;
+            padding: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .btn-editar-foto { background: #ffe7f0; color: var(--rosado-fuerte); }
+        .btn-borrar-foto { background: #ffecec; color: var(--rojo-vibrante); }
+        .msg-random {
+            background: white;
+            border-left: 5px solid var(--rosado-principal);
+            border-radius: 10px;
+            padding: 14px;
+            color: var(--texto-claro);
+            margin-bottom: 1.2rem;
+        }
 
         /* ===== CALENDARIO ===== */
         .calendario-header { display: flex; justify-content: center; gap: 15px; margin-bottom: 2rem; }
@@ -342,6 +384,229 @@
             .reproductor-musica { bottom: 15px; right: 15px; left: 15px; justify-content: space-between; border-radius: 20px; }
             .info-cancion { width: auto; flex-grow: 1; }
         }
+        /* ==========================================================================
+           UI Refresh Premium (no funcional)
+           - Solo mejoras visuales
+           - Sin cambios en IDs, clases, eventos ni lógica JS
+           ========================================================================== */
+
+        /* Mejora de tokens visuales para jerarquía premium */
+        :root {
+            --ui-bg-1: #f8fafc;
+            --ui-bg-2: #f1f5f9;
+            --ui-surface: rgba(255, 255, 255, 0.82);
+            --ui-border: rgba(148, 163, 184, 0.25);
+            --ui-shadow-sm: 0 6px 18px rgba(15, 23, 42, 0.08);
+            --ui-shadow-md: 0 16px 40px rgba(15, 23, 42, 0.12);
+            --ui-shadow-lg: 0 24px 60px rgba(15, 23, 42, 0.18);
+            --ui-radius-sm: 10px;
+            --ui-radius-md: 16px;
+            --ui-radius-lg: 24px;
+            --ui-ring: 0 0 0 3px rgba(244, 114, 182, 0.22);
+        }
+
+        body {
+            background:
+                radial-gradient(1200px 700px at 10% -10%, rgba(255, 128, 171, 0.16), transparent 60%),
+                radial-gradient(900px 600px at 100% 0%, rgba(251, 113, 133, 0.14), transparent 55%),
+                linear-gradient(180deg, var(--ui-bg-1), var(--ui-bg-2));
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+        }
+
+        /* Navegación con look glassmorphism elegante */
+        nav {
+            position: sticky;
+            top: 12px;
+            z-index: 40;
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            border-radius: 999px;
+            backdrop-filter: blur(14px);
+            box-shadow: var(--ui-shadow-sm);
+            padding: 0.65rem 1rem;
+            margin-bottom: 1.2rem;
+        }
+
+        nav button {
+            border-radius: 999px;
+            font-size: 0.92rem;
+            letter-spacing: 0.01em;
+            border-color: rgba(255, 128, 171, 0.28);
+        }
+
+        nav button:active {
+            transform: translateY(-1px) scale(0.99);
+        }
+
+        /* Secciones con mayor claridad visual */
+        .seccion {
+            background: var(--ui-surface);
+            border: 1px solid var(--ui-border);
+            border-radius: var(--ui-radius-lg);
+            box-shadow: var(--ui-shadow-md);
+        }
+
+        .titulo-seccion {
+            letter-spacing: -0.02em;
+            text-wrap: balance;
+        }
+
+        /* Tarjetas y paneles más limpias */
+        .panel-lateral-cartas,
+        .nota-item-s4,
+        .contador-amor-container .unidad-tiempo,
+        .detalle-card,
+        .modal-caja {
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            box-shadow: var(--ui-shadow-sm);
+        }
+
+        .panel-lateral-cartas,
+        .modal-caja {
+            border-radius: var(--ui-radius-md);
+        }
+
+        .diseño-carta,
+        .sobre-elegante {
+            border-radius: var(--ui-radius-md);
+        }
+
+        /* Botones modernizados con microinteracción */
+        .btn-guardar,
+        .btn-cancelar,
+        .btn-accion-nota,
+        .btn-accion-s4,
+        .detalle-acciones button {
+            transition: transform 0.18s ease, box-shadow 0.22s ease, background-color 0.22s ease, color 0.22s ease;
+        }
+
+        .btn-guardar:hover,
+        .btn-cancelar:hover,
+        .btn-accion-nota:hover,
+        .detalle-acciones button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 22px rgba(15, 23, 42, 0.14);
+        }
+
+        .btn-guardar:active,
+        .btn-cancelar:active,
+        .btn-accion-nota:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        /* Campos de formulario más profesionales */
+        .modal-caja input,
+        .modal-caja textarea,
+        .calendario-header select,
+        #input-nueva-nota-s4 {
+            border-radius: var(--ui-radius-sm);
+            border: 1px solid rgba(148, 163, 184, 0.34);
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .modal-caja input:focus,
+        .modal-caja textarea:focus,
+        .calendario-header select:focus,
+        #input-nueva-nota-s4:focus {
+            outline: none;
+            box-shadow: var(--ui-ring);
+            border-color: rgba(244, 114, 182, 0.62);
+        }
+
+        /* Estados focus visibles (accesibilidad sin cambiar JS) */
+        button:focus-visible,
+        input:focus-visible,
+        textarea:focus-visible,
+        select:focus-visible,
+        a:focus-visible {
+            outline: none;
+            box-shadow: var(--ui-ring);
+        }
+
+        /* Álbum/timeline con profundidad visual cuidada */
+        .album-item img,
+        .timeline-content,
+        .timeline-img,
+        .contenedor-video img,
+        #inicio video {
+            box-shadow: var(--ui-shadow-md);
+        }
+
+        .timeline-content {
+            border: 1px solid rgba(148, 163, 184, 0.25);
+        }
+
+        .timeline-content h3 {
+            letter-spacing: -0.015em;
+        }
+
+        /* Mensajes informativos más legibles */
+        .msg-random {
+            border-radius: 12px;
+            box-shadow: var(--ui-shadow-sm);
+            line-height: 1.6;
+        }
+
+        /* Reproductor con aspecto más premium */
+        .reproductor-musica {
+            border-radius: 22px;
+            border: 1px solid rgba(255, 128, 171, 0.35);
+            box-shadow: var(--ui-shadow-lg);
+        }
+
+        .btn-play {
+            box-shadow: 0 6px 16px rgba(244, 114, 182, 0.35);
+        }
+
+        /* Animación sutil de entrada para elementos destacados */
+        .seccion.activa,
+        .modal-caja,
+        .album-item,
+        .timeline-item {
+            animation-duration: 420ms;
+            animation-timing-function: cubic-bezier(.22, .61, .36, 1);
+        }
+
+        /* Ajustes responsive premium sin tocar estructura */
+        @media (max-width: 992px) {
+            main { padding: 0 0.85rem; }
+            .seccion { padding: 2.1rem 1.3rem; }
+            header h1 { font-size: 2.1rem; }
+            .titulo-seccion { font-size: 1.85rem; }
+            nav { border-radius: 18px; }
+        }
+
+        @media (max-width: 680px) {
+            nav {
+                gap: 0.55rem;
+                padding: 0.6rem 0.55rem;
+                border-radius: 14px;
+                top: 8px;
+            }
+            nav button {
+                font-size: 0.82rem;
+                padding: 9px 12px;
+            }
+            .seccion {
+                padding: 1.4rem 0.9rem;
+                border-radius: 18px;
+            }
+            .contador-grid { gap: 0.65rem; }
+            .unidad-tiempo { min-width: 72px; padding: 0.95rem 0.7rem; }
+            .numero { font-size: 1.7rem; }
+            .reproductor-musica { border-radius: 16px; }
+        }
+
+        /* Respeto a usuarios con reducción de movimiento */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
     </style>
 </head>
 <body>
@@ -447,6 +712,8 @@
         <button onclick="mostrarSeccion('seccion3')">fechas importantes para nosotros</button>
         <button onclick="abrirLogin()">un mensaje para no perderte</button>
         <button onclick="mostrarSeccion('seccion5')">línea de tiempo</button>
+        <button onclick="mostrarSeccion('seccion6')">album de detalles</button>
+        <button onclick="mostrarSeccion('seccion7')">fotos random</button>
     </nav>
 
     <main>
@@ -540,6 +807,33 @@
             </div>
             <div class="timeline-container" id="contenedor-timeline"></div>
         </section>
+
+        <section id="seccion6" class="seccion">
+            <h2 class="titulo-seccion">album de detalles</h2>
+            <h3 class="album-subtitulo">TEO</h3>
+            <div style="text-align:center; margin-bottom:1rem;">
+                <button class="btn-guardar" onclick="document.getElementById('input-detalle-teo').click()">+ Subir foto para TEO</button>
+                <input type="file" id="input-detalle-teo" accept="image/*" style="display:none" onchange="subirDetalle(event, 'teo')">
+            </div>
+            <div class="album-grid" id="contenedor-detalles-teo"></div>
+
+            <h3 class="album-subtitulo">XIO</h3>
+            <div style="text-align:center; margin-bottom:1rem;">
+                <button class="btn-guardar" onclick="document.getElementById('input-detalle-xio').click()">+ Subir foto para XIO</button>
+                <input type="file" id="input-detalle-xio" accept="image/*" style="display:none" onchange="subirDetalle(event, 'xio')">
+            </div>
+            <div class="album-grid" id="contenedor-detalles-xio"></div>
+        </section>
+
+        <section id="seccion7" class="seccion">
+            <h2 class="titulo-seccion">fotos random</h2>
+            <div class="msg-random">en este apartado puedes subir fotos de las cosas divertidas, raras, y más que te pasen en tu día</div>
+            <div style="text-align:center; margin-bottom:1rem;">
+                <button class="btn-guardar" onclick="document.getElementById('input-fotos-random').click()">+ Subir foto random</button>
+                <input type="file" id="input-fotos-random" accept="image/*" style="display:none" onchange="subirFotoRandom(event)">
+            </div>
+            <div class="album-grid" id="contenedor-fotos-random"></div>
+        </section>
     </main>
 
     <!-- Reproductor de Música -->
@@ -600,6 +894,16 @@
         const tituloCancion   = document.getElementById('titulo-cancion');
         const discoAnimacion  = document.getElementById('disco-animacion');
 
+        async function subirAudioAFirebase(file) {
+            if (!window.storage) throw new Error("Firebase Storage no está disponible.");
+            const nombreSeguro = file.name.replace(/[^\w.\-]/g, "_");
+            const path = `playlist_musica/${Date.now()}_${nombreSeguro}`;
+            const ref = window.storage.ref(path);
+            await ref.put(file, { contentType: file.type || "audio/mpeg" });
+            const url = await ref.getDownloadURL();
+            return { url, storagePath: path };
+        }
+
         function cargarCancion(indice) {
             if (!playlist.length) return;
             reproductorAudio.src = playlist[indice].src;
@@ -630,23 +934,32 @@
         async function agregarCancionUsuario(event) {
             const file = event.target.files[0];
             if (!file) return;
-            const reader = new FileReader();
-            reader.onload = async function(e) {
-                const nuevaCancion = { titulo: file.name.replace(/\.[^/.]+$/, ""), src: e.target.result };
-                // Guardar en Firebase
-                try {
-                    await esperarFirebase();
-                    const docRef = await window.db.collection("playlist_musica").add({ titulo: nuevaCancion.titulo, src: nuevaCancion.src });
-                    nuevaCancion.firebaseId = docRef.id;
-                } catch (err) { console.error("Error guardando canción:", err); }
+            const esAudio = (file.type && file.type.startsWith("audio/")) || /\.mp3$/i.test(file.name);
+            if (!esAudio) { alert("Selecciona un archivo de audio válido (MP3, M4A, WAV, etc.)."); return; }
+            const nuevaCancion = { titulo: file.name.replace(/\.[^/.]+$/, ""), src: URL.createObjectURL(file), firebaseId: null, storagePath: null };
 
-                playlist.push(nuevaCancion);
-                indiceCancionActual = playlist.length - 1;
+            playlist.push(nuevaCancion);
+            indiceCancionActual = playlist.length - 1;
+            cargarCancion(indiceCancionActual);
+            if (reproductorAudio.paused) togglePlay();
+            document.getElementById('input-audio').value = "";
+
+            try {
+                await esperarFirebase();
+                const subida = await subirAudioAFirebase(file);
+                nuevaCancion.src = subida.url;
+                nuevaCancion.storagePath = subida.storagePath;
+                const docRef = await window.db.collection("playlist_musica").add({
+                    titulo: nuevaCancion.titulo,
+                    src: nuevaCancion.src,
+                    storagePath: nuevaCancion.storagePath
+                });
+                nuevaCancion.firebaseId = docRef.id;
                 cargarCancion(indiceCancionActual);
-                if (reproductorAudio.paused) togglePlay();
-                document.getElementById('input-audio').value = "";
-            };
-            reader.readAsDataURL(file);
+            } catch (err) {
+                console.error("Error guardando canción:", err);
+                alert("No se pudo subir la canción a Firebase. Intenta otra vez.");
+            }
         }
 
         async function eliminarCancionActual() {
@@ -656,6 +969,9 @@
             if (cancion.firebaseId) {
                 try {
                     await esperarFirebase();
+                    if (cancion.storagePath && window.storage) {
+                        await window.storage.ref(cancion.storagePath).delete().catch(() => {});
+                    }
                     await window.db.collection("playlist_musica").doc(cancion.firebaseId).delete();
                 } catch (err) { console.error("Error borrando canción:", err); }
             }
@@ -1170,6 +1486,107 @@
 
         renderizarAlbum();
 
+        // ─── 7.1 ÁLBUM DE DETALLES + FOTOS RANDOM ───────────────────────────────
+        let detallesTeoData = [];
+        let detallesXioData = [];
+        let fotosRandomData = [];
+
+        function renderGaleriaEditable(contenedorId, dataArray, coleccion) {
+            const cont = document.getElementById(contenedorId);
+            if (!cont) return;
+            cont.innerHTML = "";
+            dataArray.forEach((foto, index) => {
+                const card = document.createElement("div");
+                card.className = "detalle-card";
+                card.innerHTML = `
+                    <img src="${foto.src}" alt="Foto">
+                    <div style="padding:0 10px 8px; color:var(--texto-claro);">${foto.nota || ""}</div>
+                    <div class="detalle-acciones">
+                        <button class="btn-editar-foto" onclick="editarFotoGaleria('${coleccion}', ${index})">Editar</button>
+                        <button class="btn-borrar-foto" onclick="borrarFotoGaleria('${coleccion}', ${index})">Borrar</button>
+                    </div>`;
+                cont.appendChild(card);
+            });
+        }
+
+        function renderDetalles() {
+            renderGaleriaEditable("contenedor-detalles-teo", detallesTeoData, "album_detalles_teo");
+            renderGaleriaEditable("contenedor-detalles-xio", detallesXioData, "album_detalles_xio");
+        }
+
+        function renderFotosRandom() {
+            renderGaleriaEditable("contenedor-fotos-random", fotosRandomData, "fotos_random");
+        }
+
+        function getArrayByColeccion(coleccion) {
+            if (coleccion === "album_detalles_teo") return detallesTeoData;
+            if (coleccion === "album_detalles_xio") return detallesXioData;
+            return fotosRandomData;
+        }
+
+        async function subirFotoASeccion(file, coleccion, arrayData, renderFn) {
+            if (!file || !esArchivoImagen(file)) {
+                alert("Selecciona una imagen válida.");
+                return;
+            }
+            const nota = prompt("Escribe una nota para la foto (opcional):", "") || "";
+            const previewUrl = URL.createObjectURL(file);
+            const tempId = "tmp_" + Date.now();
+            arrayData.push({ id: tempId, src: previewUrl, nota, _preview: true });
+            renderFn();
+            try {
+                const srcComprimido = await prepararImagenRapida(file);
+                URL.revokeObjectURL(previewUrl);
+                const docId = await subirFotoAFirestore(coleccion, { src: srcComprimido, nota });
+                const idx = arrayData.findIndex(f => f.id === tempId);
+                if (idx >= 0) arrayData[idx] = { id: docId, src: srcComprimido, nota };
+                renderFn();
+            } catch (e) {
+                const idx = arrayData.findIndex(f => f.id === tempId);
+                if (idx >= 0) arrayData.splice(idx, 1);
+                renderFn();
+                alert("Error subiendo la foto.");
+            }
+        }
+
+        async function subirDetalle(event, persona) {
+            const file = event.target.files[0];
+            event.target.value = "";
+            if (persona === "teo") {
+                await subirFotoASeccion(file, "album_detalles_teo", detallesTeoData, renderDetalles);
+            } else {
+                await subirFotoASeccion(file, "album_detalles_xio", detallesXioData, renderDetalles);
+            }
+        }
+
+        async function subirFotoRandom(event) {
+            const file = event.target.files[0];
+            event.target.value = "";
+            await subirFotoASeccion(file, "fotos_random", fotosRandomData, renderFotosRandom);
+        }
+
+        async function editarFotoGaleria(coleccion, index) {
+            const arr = getArrayByColeccion(coleccion);
+            const item = arr[index];
+            if (!item || !item.id || item.id.startsWith("tmp_")) return;
+            const nuevaNota = prompt("Edita la nota:", item.nota || "");
+            if (nuevaNota === null) return;
+            try {
+                await esperarFirebase();
+                await window.db.collection(coleccion).doc(item.id).update({ nota: nuevaNota.trim() });
+                item.nota = nuevaNota.trim();
+                if (coleccion === "fotos_random") renderFotosRandom(); else renderDetalles();
+            } catch (e) {
+                alert("No se pudo editar la foto.");
+            }
+        }
+
+        async function borrarFotoGaleria(coleccion, index) {
+            if (!confirm("¿Eliminar esta foto?")) return;
+            const arr = getArrayByColeccion(coleccion);
+            await borrarDeFirebase(coleccion, arr[index]?.id, arr, index, coleccion === "fotos_random" ? renderFotosRandom : renderDetalles);
+        }
+
 
         // ─── 8. NOTAS DE SECCIÓN 4 ───────────────────────────────────────────────
         let notasS4 = [];
@@ -1302,9 +1719,24 @@
                 const snapMusica = await window.db.collection("playlist_musica").get();
                 snapMusica.forEach(d => {
                     const datos = d.data();
-                    playlist.push({ titulo: datos.titulo, src: datos.src, firebaseId: d.id });
+                    playlist.push({ titulo: datos.titulo, src: datos.src, firebaseId: d.id, storagePath: datos.storagePath || null });
                 });
                 cargarCancion(0);
+
+                const snapDetTeo = await window.db.collection("album_detalles_teo").get();
+                detallesTeoData = [];
+                snapDetTeo.forEach(d => { detallesTeoData.push({ id: d.id, ...d.data() }); });
+                renderDetalles();
+
+                const snapDetXio = await window.db.collection("album_detalles_xio").get();
+                detallesXioData = [];
+                snapDetXio.forEach(d => { detallesXioData.push({ id: d.id, ...d.data() }); });
+                renderDetalles();
+
+                const snapRandom = await window.db.collection("fotos_random").get();
+                fotosRandomData = [];
+                snapRandom.forEach(d => { fotosRandomData.push({ id: d.id, ...d.data() }); });
+                renderFotosRandom();
 
                 console.log("Datos sincronizados con Firebase correctamente.");
             } catch (e) {
@@ -1316,6 +1748,7 @@
     <!-- ===== FIREBASE conectado a miamorweb-e2a90 ===== -->
     <script src="https://www.gstatic.com/firebasejs/11.6.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/11.6.0/firebase-storage-compat.js"></script>
     <script>
         const firebaseConfig = {
             apiKey: "AIzaSyB6QVjUFxb5SI4n8G-uP13QlCH_CB6ll4o",
@@ -1329,6 +1762,7 @@
 
         firebase.initializeApp(firebaseConfig);
         window.db = firebase.firestore();
+        window.storage = firebase.storage();
 
         window.firebaseReady = cargarDatosFirebase()
             .then(() => {
